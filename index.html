@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<title>Pengeluaran Keluarga</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--blue:#2563eb;--ink:#0f1e3d;--mute:#64748b;--line:#e6ebf5;--bg:#f3f6fc;--card:#fff;--good:#0e9f6e;--bad:#e02d3c;
+  --p0:#2563eb;--p0b:#e6f0ff;--p1:#db2777;--p1b:#fde7f1;--p2:#d97706;--p2b:#fef3e2;--p3:#059669;--p3b:#e3f7ef;--px:#64748b;--pxb:#eef1f6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:0 0 28px}
+.head{background:linear-gradient(160deg,#1d4ed8 0%,#3b82f6 70%,#60a5fa 100%);color:#fff;padding:18px 18px 64px;border-radius:0 0 28px 28px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800;font-size:15px}
+.brand b{display:block;font-size:16px}.brand small{opacity:.85;font-size:12px}
+.ref{color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.18);padding:8px 12px;border-radius:999px;white-space:nowrap}
+.months{display:flex;gap:6px;overflow-x:auto;margin:16px -18px 0;padding:0 18px;scrollbar-width:none}
+.months::-webkit-scrollbar{display:none}
+.mp{flex:0 0 auto;border:0;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.mp.on{background:#fff;color:var(--blue)}
+.hero{margin:-48px 14px 0;background:var(--card);border-radius:22px;padding:18px;box-shadow:0 12px 30px rgba(15,30,61,.12)}
+.hl{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.hv{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}
+.hs{font-size:12.5px;color:var(--mute)}
+.chg{font-weight:700}.chg.up{color:var(--bad)}.chg.down{color:var(--good)}
+.sec{margin:20px 14px 0}
+.st{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px}
+.st h2{margin:0;font-size:15.5px}.st span{font-size:12px;color:var(--mute)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{background:var(--card);border:2px solid transparent;border-radius:18px;padding:13px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s,border-color .15s}
+.pc:active{transform:scale(.98)}
+.pc.on{border-color:var(--c)}
+.pt{display:flex;align-items:center;gap:9px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--cb);color:var(--c);flex:0 0 auto}
+.pn{font-weight:700;font-size:14px}.pk{font-size:11.5px;color:var(--mute)}
+.pv{font-size:17px;font-weight:800;margin:10px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:6px;border-radius:99px;background:#eef1f6;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.all{display:flex;justify-content:center;margin-top:10px}
+.allb{border:1px solid var(--line);background:var(--card);font:inherit;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px;color:var(--ink);cursor:pointer}
+.allb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--card);border-radius:18px;padding:14px}
+.kr{display:flex;align-items:center;gap:10px;margin:8px 0}
+.ki{width:34px;height:34px;border-radius:11px;background:#f1f5fb;display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.kb{flex:1;min-width:0}.kt{display:flex;justify-content:space-between;font-size:13px;gap:8px}.kt b{white-space:nowrap}
+.kt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbar{height:6px;border-radius:99px;background:#eef1f6;overflow:hidden;display:flex;margin-top:5px}.kbar i{display:block;height:100%}
+.day{font-size:12px;font-weight:700;color:var(--mute);margin:14px 4px 6px;display:flex;justify-content:space-between}
+.tx{display:flex;align-items:center;gap:11px;background:var(--card);padding:11px 12px;border-radius:16px;margin-bottom:6px}
+.tb{flex:1;min-width:0}
+.tv{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:11.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.ta{font-weight:800;font-size:14px;white-space:nowrap}
+.empty{background:var(--card);border-radius:16px;padding:22px;text-align:center;color:var(--mute);font-size:13px}
+.more{display:block;width:100%;border:0;background:transparent;color:var(--blue);font:inherit;font-weight:700;font-size:13px;padding:10px;cursor:pointer}
+.foot{margin:22px 18px 0;font-size:11.5px;color:var(--mute);text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="hrow">
+      <div class="brand"><div class="logo">Rp</div><div><b>Pengeluaran Keluarga</b><small id="upd"></small></div></div>
+      <a class="ref" id="ref" href="./">↻ Perbarui</a>
+    </div>
+    <div class="months" id="months"></div>
+  </div>
+  <div class="hero">
+    <div class="hl"><span id="hlbl">Total</span><span id="hcnt"></span></div>
+    <div class="hv" id="htot">Rp 0</div>
+    <div class="hs" id="hsub"></div>
+  </div>
+  <div class="sec">
+    <div class="st"><h2>Per orang</h2><span>ketuk untuk lihat detail</span></div>
+    <div class="people" id="people"></div>
+    <div class="all"><button class="allb" id="allb">Semua anggota</button></div>
+  </div>
+  <div class="sec">
+    <div class="st"><h2>Untuk apa saja</h2><span id="katsub"></span></div>
+    <div class="card" id="kat"></div>
+  </div>
+  <div class="sec">
+    <div class="st"><h2>Transaksi terbaru</h2><span id="txsub"></span></div>
+    <div id="tx"></div>
+  </div>
+  <div class="foot" id="foot">Data dari bot Telegram pengeluaran pribadi (sheet PRIBADI-01). Nota yang dihapus atau ditahan tidak dihitung.</div>
+</div>
+<script>
+var EXEC = "https://script.google.com/macros/s/AKfycbyMttMhDY2kDZaQgJ0NRiaLHBN_SwZiTZoj3mBwA4HoxTwIF9rzhQH-nb-b4q9fsLB4xA/exec";
+(function boot(){
+  var key = '';
+  var m = location.hash.match(/k=([A-Za-z0-9]+)/);
+  try { if (m) { localStorage.setItem('kk', m[1]); history.replaceState(null, '', location.pathname); } key = (m && m[1]) || localStorage.getItem('kk') || ''; } catch (e) { key = m ? m[1] : ''; }
+  var msg = document.getElementById('htot');
+  if (!key) { msg.textContent = 'Link belum lengkap'; document.getElementById('hsub').textContent = 'Buka dashboard dari link lengkap yang dikirim pemilik.'; return; }
+  document.getElementById('hsub').textContent = 'Memuat data…';
+  fetch(EXEC + '?v=json&k=' + encodeURIComponent(key), {credentials: 'omit', cache: 'no-store'})
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d.error) throw new Error(d.error); d.url = ''; run(d); })
+    .catch(function (e) { msg.textContent = 'Gagal memuat'; document.getElementById('hsub').textContent = (e && e.message === 'kode') ? 'Link sudah diganti. Minta link terbaru ke pemilik.' : 'Periksa internet, lalu tekan Perbarui.'; });
+})();
+function run(DATA){
+  var PEOPLE=[['Pipi','Pi','--p0','--p0b'],['Mimi','Mi','--p1','--p1b'],['Yoan','Yo','--p2','--p2b'],['Piter','Pt','--p3','--p3b']];
+  var PMAP={};PEOPLE.forEach(function(p){PMAP[p[0]]=p});
+  function pcol(n){var p=PMAP[n];return p?'var('+p[2]+')':'var(--px)'}
+  var ICON={'Makan & Minum':'🍜','Belanja Harian':'🛒','Transportasi & BBM':'⛽','Tagihan (Listrik/Air/Internet/Pulsa)':'💡','Kesehatan':'💊','Keluarga & Anak':'👨‍👩‍👧','Hiburan & Hobi':'🎱','Pendidikan':'📚','Sosial & Donasi':'🤝','Cicilan':'💳','Lain-lain':'🧾'};
+  function ic(k){return ICON[k]||'🧾'}
+  var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var BLS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  function rp(v){return 'Rp '+Math.round(v).toLocaleString('id-ID')}
+  function rps(v){return v>=1e6?'Rp '+(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':(v>=1e3?'Rp '+Math.round(v/1e3).toLocaleString('id-ID')+' rb':rp(v))}
+  function blbl(b){return BLN[+b.slice(5,7)-1]+' '+b.slice(0,4)}
+  function tglp(t){var d=new Date(Date.UTC(+t.slice(0,4),+t.slice(5,7)-1,+t.slice(8,10)));return HARI[d.getUTCDay()]+', '+(+t.slice(8,10))+' '+BLS[+t.slice(5,7)-1]}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function sum(a){return a.reduce(function(s,r){return s+r.nominal},0)}
+
+  var rows=(DATA.rows||[]).filter(function(r){return r.tanggal});
+  var months=Array.from(new Set(rows.map(function(r){return r.tanggal.slice(0,7)}))).sort().reverse();
+  var S={month:months[0]||null,who:null,limit:15};
+  document.getElementById('upd').textContent=DATA.generated?('Diperbarui '+DATA.generated):'';
+  
+
+  function render(){
+    var inMonth=rows.filter(function(r){return r.tanggal.slice(0,7)===S.month});
+    var mine=S.who?inMonth.filter(function(r){return r.nama===S.who}):inMonth;
+    var y=S.month?+S.month.slice(0,4):0,m=S.month?+S.month.slice(5,7):0;
+    var prev=S.month?(m===1?(y-1)+'-12':y+'-'+String(m-1).padStart(2,'0')):null;
+    var prevRows=rows.filter(function(r){return r.tanggal.slice(0,7)===prev&&(!S.who||r.nama===S.who)});
+
+    var mo=document.getElementById('months');mo.replaceChildren();
+    months.forEach(function(b){var p=el('button','mp'+(b===S.month?' on':''),blbl(b));p.onclick=function(){S.month=b;S.limit=15;render()};mo.append(p)});
+    if(!months.length)mo.append(el('span','mp on','Belum ada data'));
+
+    var total=sum(mine),tp=sum(prevRows);
+    document.getElementById('hlbl').textContent=(S.who?'Pengeluaran '+S.who:'Total keluarga')+(S.month?' · '+blbl(S.month):'');
+    document.getElementById('hcnt').textContent=mine.length+' transaksi';
+    document.getElementById('htot').textContent=rp(total);
+    var hs=document.getElementById('hsub');hs.replaceChildren();
+    if(tp>0){var c=Math.round((total-tp)/tp*100);var s=el('span','chg '+(c>0?'up':'down'),(c>0?'▲ ':'▼ ')+Math.abs(c)+'%');hs.append(s,document.createTextNode(' dibanding bulan lalu ('+rps(tp)+')'))}
+    else hs.textContent=mine.length?'Rata-rata '+rp(total/mine.length)+' per transaksi':'Belum ada pengeluaran bulan ini';
+
+    var pe=document.getElementById('people');pe.replaceChildren();
+    var tAll=sum(inMonth)||1;
+    PEOPLE.forEach(function(p){
+      var rs=inMonth.filter(function(r){return r.nama===p[0]}),t=sum(rs);
+      var b=el('button','pc'+(S.who===p[0]?' on':''));b.style.setProperty('--c','var('+p[2]+')');b.style.setProperty('--cb','var('+p[3]+')');
+      var top=el('div','pt');top.append(el('div','av',p[1]));var nm=el('div');nm.append(el('div','pn',p[0]),el('div','pk',rs.length+' transaksi'));top.append(nm);
+      var bar=el('div','bar');var i=el('i');i.style.width=(t/tAll*100)+'%';bar.append(i);
+      b.append(top,el('div','pv',rp(t)),bar);
+      b.onclick=function(){S.who=(S.who===p[0]?null:p[0]);S.limit=15;render()};
+      pe.append(b);
+    });
+    var allb=document.getElementById('allb');allb.className='allb'+(S.who?'':' on');allb.onclick=function(){S.who=null;S.limit=15;render()};
+
+    var byK={};mine.forEach(function(r){byK[r.kategori]=(byK[r.kategori]||0)+r.nominal});
+    var ks=Object.keys(byK).sort(function(a,b){return byK[b]-byK[a]});
+    var kat=document.getElementById('kat');kat.replaceChildren();
+    document.getElementById('katsub').textContent=ks.length?ks.length+' kategori':'';
+    if(!ks.length)kat.append(el('div','empty','Belum ada pengeluaran.'));
+    var maxK=ks.length?byK[ks[0]]:1;
+    ks.forEach(function(k){
+      var r=el('div','kr');r.append(el('div','ki',ic(k)));
+      var kb=el('div','kb');var kt=el('div','kt');kt.append(el('span',null,k),el('b',null,rp(byK[k])+' · '+Math.round(byK[k]/(total||1)*100)+'%'));
+      var bar=el('div','kbar');
+      (S.who?[S.who]:PEOPLE.map(function(p){return p[0]}).concat(Array.from(new Set(mine.map(function(r){return r.nama}))).filter(function(n){return !PMAP[n]}))).forEach(function(n){
+        var v=sum(mine.filter(function(x){return x.kategori===k&&x.nama===n}));if(v>0){var i=el('i');i.style.width=(v/maxK*100)+'%';i.style.background=pcol(n);bar.append(i)}
+      });
+      kb.append(kt,bar);r.append(kb);kat.append(r);
+    });
+
+    var tx=document.getElementById('tx');tx.replaceChildren();
+    var list=mine.slice().sort(function(a,b){return (b.tanggal+b.id).localeCompare(a.tanggal+a.id)});
+    document.getElementById('txsub').textContent=list.length?list.length+' nota':'';
+    if(!list.length)tx.append(el('div','empty','Belum ada transaksi di bulan ini.'));
+    var last='';
+    list.slice(0,S.limit).forEach(function(r){
+      if(r.tanggal!==last){last=r.tanggal;var d=el('div','day');d.append(el('span',null,tglp(r.tanggal)),el('span',null,rps(sum(list.filter(function(x){return x.tanggal===r.tanggal})))));tx.append(d)}
+      var row=el('div','tx');row.append(el('div','ki',ic(r.kategori)));
+      var b=el('div','tb');b.append(el('div','tv',r.vendor||r.kategori));
+      var meta=el('div','tm');var dot=el('span','dot');dot.style.background=pcol(r.nama);meta.append(dot,document.createTextNode(r.nama+' · '+r.kategori+(r.metode?' · '+r.metode:'')));
+      b.append(meta);if(r.keterangan)b.append(el('div','tm',r.keterangan));
+      row.append(b,el('div','ta',rp(r.nominal)));tx.append(row);
+    });
+    if(list.length>S.limit){var mb=el('button','more','Tampilkan '+Math.min(15,list.length-S.limit)+' lagi');mb.onclick=function(){S.limit+=15;render()};tx.append(mb)}
+  }
+  render();
+}
+</script>
+</body>
+</html>
