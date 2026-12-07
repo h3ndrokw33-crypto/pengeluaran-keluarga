@@ -113,7 +113,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jak
 <body>
 <div class="wrap">
   <div class="top rise">
-    <div class="hello"><small id="greet">Halo</small><b>Pengeluaran Keluarga</b></div>
+    <div class="hello"><small id="greet">Halo</small><b id="ttl">Pengeluaran Keluarga</b></div>
     <button class="iconbtn" id="reload" type="button" aria-label="Perbarui data" style="cursor:pointer"><i class="ti ti-refresh"></i></button>
   </div>
   <div class="months rise d1" id="months"></div>
@@ -126,7 +126,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jak
     <div class="hfoot"><span id="sfrom"></span><span id="supd"></span><span id="sto"></span></div>
   </div>
 
-  <section class="sec rise d2">
+  <section class="sec rise d2" id="secpeople">
     <div class="st"><h2>Per anggota</h2><span id="psub">ketuk untuk melihat detail</span></div>
     <div class="people" id="people"></div>
   </section>
@@ -182,7 +182,9 @@ $('reload').onclick=function(){location.reload()};
 function run(DATA){
   var rows=(DATA.rows||[]).filter(function(r){return r.tanggal});
   var months=Array.from(new Set(rows.map(function(r){return r.tanggal.slice(0,7)}))).sort().reverse();
-  var S={month:months[0]||null,who:null,limit:12};
+  var SCOPE=DATA.scope||null;
+  var S={month:months[0]||null,who:SCOPE,limit:12};
+  if(SCOPE){$('secpeople').hidden=true;$('ttl').textContent='Pengeluaran '+SCOPE;document.title='Pengeluaran '+SCOPE;}
   $('supd').textContent=DATA.generated?('Diperbarui '+DATA.generated.replace(/ Dec /,' Des ').replace(/ WIB$/,'')):'';
 
   function render(){
@@ -197,7 +199,7 @@ function run(DATA){
     if(!months.length)ms.append(el('span','mp on','Belum ada data'));
 
     var total=sum(mine),tp=sum(prevRows);
-    $('hlbl').textContent=(S.who?'Pengeluaran '+S.who:'Total keluarga')+(S.month?' · '+blbl(S.month):'');
+    $('hlbl').textContent=(SCOPE?'Total saya':(S.who?'Pengeluaran '+S.who:'Total keluarga'))+(S.month?' · '+blbl(S.month):'');
     $('hcnt').textContent=mine.length+' nota';
     var ht=$('htot');ht.replaceChildren(el('small',null,'Rp'),document.createTextNode(nf(total)));
     var hs=$('hsub');hs.replaceChildren();
@@ -216,6 +218,7 @@ function run(DATA){
     }
 
     // people
+    if(!SCOPE){
     var pe=$('people');pe.replaceChildren();var tAll=sum(inMonth)||1;
     PEOPLE.forEach(function(p){
       var rs=inMonth.filter(function(r){return r.nama===p[0]}),t=sum(rs),pct=Math.round(t/tAll*100);
@@ -228,6 +231,7 @@ function run(DATA){
       pe.append(b);
     });
     $('psub').textContent=S.who?'ketuk lagi untuk semua':'ketuk untuk melihat detail';
+    }
 
     // kategori donut
     var byK={};mine.forEach(function(r){byK[r.kategori]=(byK[r.kategori]||0)+r.nominal});
