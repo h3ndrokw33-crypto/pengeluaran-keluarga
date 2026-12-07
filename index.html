@@ -114,7 +114,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jak
 <div class="wrap">
   <div class="top rise">
     <div class="hello"><small id="greet">Halo</small><b>Pengeluaran Keluarga</b></div>
-    <a class="iconbtn" href="./" aria-label="Perbarui data"><i class="ti ti-refresh"></i></a>
+    <button class="iconbtn" id="reload" type="button" aria-label="Perbarui data" style="cursor:pointer"><i class="ti ti-refresh"></i></button>
   </div>
   <div class="months rise d1" id="months"></div>
 
@@ -166,6 +166,7 @@ function sum(a){return a.reduce(function(s,r){return s+r.nominal},0)}
 function pc(n){for(var i=0;i<PEOPLE.length;i++)if(PEOPLE[i][0]===n)return 'var('+PEOPLE[i][2]+')';return 'var(--cx)'}
 function kat(k){return KAT[k]||['ti-receipt','#8e8796']}
 
+$('reload').onclick=function(){location.reload()};
 (function(){var h=new Date().getHours();$('greet').textContent=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';})();
 
 (function boot(){
