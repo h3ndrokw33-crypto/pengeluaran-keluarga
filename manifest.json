@@ -1,7 +1,6 @@
 {
  "name": "Pengeluaran Keluarga",
  "short_name": "Pengeluaran",
- "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#f6f2ec",
