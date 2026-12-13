@@ -315,7 +315,7 @@ function openDetail(r){
   function kv(t,v){if(!v)return;dl.append(el('dt',null,t));var dd=el('dd');if(v.nodeType)dd.append(v);else dd.textContent=v;dl.append(dd)}
   var tg=el('span','tag',r.nama);tg.style.setProperty('--c',pc(r.nama));
   kv('Untuk',tg);kv('Kategori',r.kategori);kv('Dibayar',r.metode);kv('No. nota',r.noNota);
-  var by=(r.oleh||'').replace(/\s*#\d+$/,'');kv('Dicatat',[r.input,by?'oleh '+by:''].filter(Boolean).join(' · '));
+  var by=(r.oleh||'').replace(/\s*#\d+$/,'');var inp=(r.input||'').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/,function(m){return {May:'Mei',Aug:'Agu',Oct:'Okt',Dec:'Des'}[m]||m});kv('Dicatat',[inp,by?'oleh '+by:''].filter(Boolean).join(' · '));
   kv('ID',r.id);sh.append(dl);
   var items=r.items||[];
   if(items.length){
@@ -327,7 +327,7 @@ function openDetail(r){
     var t=el('div','it tot');t.append(el('div','n','Total nota'),el('div','s num',rp(r.nominal)));sh.append(t);
     if(st&&Math.abs(st-r.nominal)>=1)sh.append(el('div','sh-sub',(st>r.nominal?'Termasuk potongan/diskon ':'Termasuk pajak/biaya lain ')+rp(Math.abs(r.nominal-st))));
   }
-  if(r.keterangan){sh.append(el('div','sh-t','Keterangan'));sh.append(el('div','note',r.keterangan))}
+  var dupKet=items.length&&items.every(function(it){return r.keterangan.indexOf(it.nama)>=0});if(r.keterangan&&!dupKet){sh.append(el('div','sh-t','Keterangan'));sh.append(el('div','note',r.keterangan))}
   if(r.foto&&/^https:\/\/(drive|docs)\.google\.com\//.test(r.foto)){var f=el('a','foto');f.href=r.foto;f.target='_blank';f.rel='noopener';f.append(el('i','ti ti-photo'),document.createTextNode('Lihat foto nota'));sh.append(f)}
   sh.hidden=false;sh.scrollTop=0;
   if(!_shOpen){try{history.pushState({fwd:1},'')}catch(e){}}
