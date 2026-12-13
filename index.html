@@ -30,6 +30,7 @@
   --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.35);
   --c0:#7d9bcb;--c1:#e08b9d;--c2:#dcb06a;--c3:#86b5a2;
 }}
+[hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
 .num{font-family:"Fraunces",Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
@@ -139,6 +140,11 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jak
 .note{background:var(--bg2);border-radius:14px;padding:10px 12px;font-size:13.5px;color:var(--ink);margin-top:6px}
 .foto{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:12px;border-radius:14px;background:var(--plum);color:#f6efe6;text-decoration:none;font-weight:600}
 body.lock{overflow:hidden}
+
+.daily{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:13px 15px;border-radius:18px;background:linear-gradient(135deg,rgba(200,164,107,.16),rgba(91,67,112,.10));border:1px solid var(--line)}
+.daily .em{font-size:22px;line-height:1.2;flex:0 0 auto}
+.daily b{display:block;font-weight:600;font-size:14px;line-height:1.4}
+.daily small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -148,6 +154,7 @@ body.lock{overflow:hidden}
     <button class="iconbtn" id="reload" type="button" aria-label="Perbarui data" style="cursor:pointer"><i class="ti ti-refresh"></i></button>
   </div>
   <div class="months rise d1" id="months"></div>
+  <div class="daily rise d1" id="daily" hidden><span class="em" id="dEm">✨</span><div><b id="dQ"></b><small id="dS"></small></div></div>
 
   <div class="hero rise d1">
     <div class="hk"><span id="hlbl">Total keluarga</span><span class="chip" id="hcnt">–</span></div>
@@ -210,8 +217,19 @@ $('reload').onclick=function(){location.reload()};
     .catch(function(e){$('htot').textContent='Gagal memuat';$('hsub').textContent=(e&&e.message==='kode')?'Link sudah diganti. Minta link terbaru ke pemilik.':'Periksa internet, lalu ketuk tombol perbarui.'});
 })();
 
+
+var QUOTES=[['🌅','Hari baru, semangat baru! Keuangan rapi dimulai dari satu catatan kecil.'],['💪','Konsisten mengalahkan sempurna. Catat terus, sedikit demi sedikit.'],['🐷','Tabungan tumbuh dari kebiasaan kecil yang dilakukan setiap hari.'],['🌻','Bersyukur atas yang ada, bijak untuk yang akan dibeli.'],['🎯','Tahu ke mana uang pergi, lebih mudah capai impian keluarga.'],['🏆','Disiplin hari ini adalah hadiah untuk diri kita di masa depan.'],['🧭','Bukan soal pelit, tapi soal tahu prioritas.'],['💡','Keinginan bisa menunggu, kebutuhan didahulukan.'],['🌈','Keluarga kompak mengatur uang bersama, bahagianya juga bersama.'],['⭐','Setiap rupiah yang dicatat adalah langkah menuju tujuan bersama.']];
+function showDaily(rows){
+  var q=QUOTES[Math.floor(Date.now()/86400000)%QUOTES.length];
+  var now=new Date(Date.now()+7*3600000),today=now.toISOString().slice(0,10);
+  var t=rows.filter(function(r){return r.tanggal===today});
+  $('dEm').textContent=q[0];$('dQ').textContent=q[1];
+  $('dS').textContent=t.length?('👏 Hari ini sudah '+t.length+' nota tercatat ('+rps(sum(t))+'). Mantap, terus konsisten!'):'📸 Belum ada catatan hari ini. Ada belanja? Kirim foto notanya ke bot Family Wallet.';
+  $('daily').hidden=false;
+}
 function run(DATA){
   var rows=(DATA.rows||[]).filter(function(r){return r.tanggal});
+  try{showDaily(rows)}catch(e){}
   var months=Array.from(new Set(rows.map(function(r){return r.tanggal.slice(0,7)}))).sort().reverse();
   var SCOPE=DATA.scope||null;
   var S={month:months[0]||null,who:SCOPE,limit:12};
